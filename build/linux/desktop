@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=SpaPDF
+Comment=Convierte imágenes y PDF de forma local, rápida y sin nube.
+# The Exec line includes %u to pass the URL to the application
+Exec=/usr/local/bin/spapdf %u
+Terminal=false
+Type=Application
+Icon=spapdf
+Categories=Utility;
+StartupWMClass=spapdf
+
+ 

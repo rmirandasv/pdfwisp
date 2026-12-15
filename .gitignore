@@ -1,0 +1,16 @@
+# Binarios y artefactos
+/bin/
+/frontend/dist/
+/frontend/node_modules/
+/frontend/bindings/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Entorno
+.env
+.env.local
