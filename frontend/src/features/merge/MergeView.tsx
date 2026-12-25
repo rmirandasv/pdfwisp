@@ -72,7 +72,7 @@ export function MergeView() {
   };
 
   return (
-    <div className="grid gap-6 @3xl:grid-cols-[1.1fr_0.9fr]">
+    <div className="grid gap-6 @panel:grid-cols-[1.1fr_0.9fr]">
       <Card>
         <CardHeader>
           <CardTitle>Documentos</CardTitle>
