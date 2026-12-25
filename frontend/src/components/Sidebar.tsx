@@ -3,8 +3,10 @@ import {
   FileImage,
   FileText,
   Scissors,
+  X,
 } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { ToolId } from "@/lib/types";
 import { useAppStore } from "@/state/store";
@@ -43,22 +45,62 @@ const tools: Tool[] = [
   },
 ];
 
-export function Sidebar() {
+interface SidebarProps {
+  /**
+   * En modo compacto el sidebar deja de ser una columna fija y se dibuja
+   * como cajón superpuesto, igual que en una app móvil.
+   */
+  compact?: boolean;
+}
+
+export function Sidebar({ compact = false }: SidebarProps) {
   const tool = useAppStore((state) => state.tool);
   const setTool = useAppStore((state) => state.setTool);
+  const open = useAppStore((state) => state.sidebarOpen);
+  const setSidebarOpen = useAppStore((state) => state.setSidebarOpen);
+
+  const handleSelect = (id: ToolId) => {
+    setTool(id);
+    if (compact) {
+      setSidebarOpen(false);
+    }
+  };
 
   return (
-    <aside className="flex w-64 shrink-0 flex-col gap-1 border-r border-border bg-card/60 p-4">
+    <aside
+      id="app-sidebar"
+      inert={compact && !open ? true : undefined}
+      className={cn(
+        "flex w-64 shrink-0 flex-col gap-1 border-r border-border p-4",
+        compact
+          ? cn(
+              "fixed inset-y-0 left-0 z-40 bg-card shadow-card transition-transform duration-200 ease-out",
+            !open && "-translate-x-full",
+          )
+          : "bg-card/60",
+      )}
+    >
       <div className="mb-6 flex items-center gap-3 px-2">
-        <div className="grid h-9 w-9 place-items-center rounded-xl bg-accent text-accent-foreground shadow-sm">
+        <div className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-accent text-accent-foreground shadow-sm">
           <FileText className="h-5 w-5" />
         </div>
-        <div className="leading-tight">
-          <p className="text-sm font-semibold tracking-tight">SpaPDF</p>
-          <p className="text-[11px] text-muted-foreground">
+        <div className="min-w-0 leading-tight">
+          <p className="truncate text-sm font-semibold tracking-tight">SpaPDF</p>
+          <p className="truncate text-[11px] text-muted-foreground">
             Conversor local de PDF
           </p>
         </div>
+        {compact ? (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="ml-auto h-8 w-8 shrink-0"
+            aria-label="Cerrar herramientas"
+            onClick={() => setSidebarOpen(false)}
+          >
+            <X className="h-4 w-4" />
+          </Button>
+        ) : null}
       </div>
 
       <nav className="flex flex-col gap-1" aria-label="Herramientas">
@@ -69,7 +111,7 @@ export function Sidebar() {
             <button
               key={item.id}
               type="button"
-              onClick={() => setTool(item.id)}
+              onClick={() => handleSelect(item.id)}
               aria-current={active ? "page" : undefined}
               className={cn(
                 "group flex items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-150",

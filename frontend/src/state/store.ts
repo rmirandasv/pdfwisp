@@ -17,7 +17,12 @@ interface AppState {
 
   notice: { message: string; tone: "success" | "danger" | "info" } | null;
 
+  // Estado del sidebar: en modo compacto se dibuja como cajón superpuesto.
+  sidebarOpen: boolean;
+
   setTool: (tool: ToolId) => void;
+  setSidebarOpen: (open: boolean) => void;
+  toggleSidebar: () => void;
   toggleTheme: () => void;
   setBackend: (info: BackendInfo) => void;
   upsertJob: (job: Job) => void;
@@ -61,8 +66,13 @@ export const useAppStore = create<AppState>((set, get) => ({
   pdfFiles: [],
   mergeFiles: [],
   notice: null,
+  sidebarOpen: false,
 
   setTool: (tool) => set({ tool }),
+
+  setSidebarOpen: (sidebarOpen) => set({ sidebarOpen }),
+  toggleSidebar: () =>
+    set((state) => ({ sidebarOpen: !state.sidebarOpen })),
 
   toggleTheme: () => {
     const theme = get().theme === "dark" ? "light" : "dark";

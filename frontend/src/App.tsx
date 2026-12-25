@@ -10,6 +10,7 @@ import { MergeView } from "@/features/merge/MergeView";
 import { PdfToImagesView } from "@/features/pdf-to-images/PdfToImagesView";
 import { SplitView } from "@/features/split/SplitView";
 import { backend, onFilesDropped, onJobUpdated } from "@/lib/api";
+import { useMediaQuery } from "@/lib/useMediaQuery";
 import { useAppStore } from "@/state/store";
 
 function Notice() {
@@ -69,6 +70,30 @@ export function App() {
   const addImageFiles = useAppStore((state) => state.addImageFiles);
   const addMergeFiles = useAppStore((state) => state.addMergeFiles);
   const setPdfFiles = useAppStore((state) => state.setPdfFiles);
+  const sidebarOpen = useAppStore((state) => state.sidebarOpen);
+  const setSidebarOpen = useAppStore((state) => state.setSidebarOpen);
+
+  // Por debajo de 1024px el sidebar se dibuja como cajón superpuesto.
+  const compact = useMediaQuery("(max-width: 1023px)");
+
+  useEffect(() => {
+    if (!compact) {
+      setSidebarOpen(false);
+    }
+  }, [compact, setSidebarOpen]);
+
+  useEffect(() => {
+    if (!compact || !sidebarOpen) {
+      return;
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSidebarOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [compact, sidebarOpen, setSidebarOpen]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", theme === "dark");
@@ -118,10 +143,17 @@ export function App() {
 
   return (
     <div className="flex h-full min-h-screen bg-background text-foreground">
-      <Sidebar />
+      <Sidebar compact={compact} />
+      {compact && sidebarOpen ? (
+        <div
+          className="fixed inset-0 z-30 bg-black/50"
+          aria-hidden="true"
+          onClick={() => setSidebarOpen(false)}
+        />
+      ) : null}
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar />
-        <main className="scrollbar-thin flex-1 overflow-y-auto px-8 py-7">
+        <TopBar compact={compact} />
+        <main className="@container scrollbar-thin flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
           {tool === "images-to-pdf" ? <ImagesToPdfView /> : null}
           {tool === "pdf-to-images" ? <PdfToImagesView /> : null}
           {tool === "merge" ? <MergeView /> : null}

@@ -1,4 +1,4 @@
-import { Info, Moon, Sun } from "lucide-react";
+import { Info, Menu, Moon, Sun } from "lucide-react";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -32,27 +32,49 @@ const titles: Record<ToolId, { title: string; subtitle: string }> = {
   },
 };
 
-export function TopBar() {
+interface TopBarProps {
+  /** En modo compacto se muestra el botón que abre el cajón de herramientas. */
+  compact?: boolean;
+}
+
+export function TopBar({ compact = false }: TopBarProps) {
   const tool = useAppStore((state) => state.tool);
   const theme = useAppStore((state) => state.theme);
   const toggleTheme = useAppStore((state) => state.toggleTheme);
   const backend = useAppStore((state) => state.backend);
+  const sidebarOpen = useAppStore((state) => state.sidebarOpen);
+  const toggleSidebar = useAppStore((state) => state.toggleSidebar);
   const [aboutOpen, setAboutOpen] = useState(false);
 
   const meta = titles[tool];
 
   return (
-    <header className="flex items-start justify-between gap-6 border-b border-border px-8 py-6">
-      <div className="min-w-0">
-        <div className="flex items-center gap-3">
-          <h1 className="text-xl font-semibold tracking-tight">{meta.title}</h1>
-          {backend ? (
-            <Badge tone="success" className="hidden sm:inline-flex">
-              {backend.name}
-            </Badge>
-          ) : null}
+    <header className="flex items-start justify-between gap-4 border-b border-border px-4 py-4 sm:px-6 lg:px-8 lg:py-6">
+      <div className="flex min-w-0 items-start gap-2">
+        {compact ? (
+          <Button
+            variant="ghost"
+            size="icon"
+            className="-ml-2 shrink-0"
+            onClick={toggleSidebar}
+            aria-label="Mostrar herramientas"
+            aria-expanded={sidebarOpen}
+            aria-controls="app-sidebar"
+          >
+            <Menu className="h-5 w-5" />
+          </Button>
+        ) : null}
+        <div className="min-w-0">
+          <div className="flex items-center gap-3">
+            <h1 className="text-xl font-semibold tracking-tight">{meta.title}</h1>
+            {backend ? (
+              <Badge tone="success" className="hidden sm:inline-flex">
+                {backend.name}
+              </Badge>
+            ) : null}
+          </div>
+          <p className="mt-1 text-sm text-muted-foreground">{meta.subtitle}</p>
         </div>
-        <p className="mt-1 text-sm text-muted-foreground">{meta.subtitle}</p>
       </div>
 
       <div className="flex items-center gap-2">

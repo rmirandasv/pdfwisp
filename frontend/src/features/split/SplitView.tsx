@@ -130,7 +130,7 @@ export function SplitView() {
       : outputZip || "Sin ZIP elegido";
 
   return (
-    <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
+    <div className="grid gap-6 @3xl:grid-cols-[1.1fr_0.9fr]">
       <Card>
         <CardHeader>
           <CardTitle>Documento</CardTitle>
