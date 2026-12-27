@@ -7,13 +7,13 @@ import (
 	"github.com/wailsapp/wails/v3/pkg/application"
 	"github.com/wailsapp/wails/v3/pkg/events"
 
-	"github.com/tarkontech/spapdf/internal/adapters/gopdf"
-	"github.com/tarkontech/spapdf/internal/adapters/pdfcpu"
-	"github.com/tarkontech/spapdf/internal/adapters/pdfium"
-	"github.com/tarkontech/spapdf/internal/appservice"
-	"github.com/tarkontech/spapdf/internal/cleanup"
-	"github.com/tarkontech/spapdf/internal/jobs"
-	"github.com/tarkontech/spapdf/internal/usecase"
+	"github.com/rmirandasv/pdfwisp/internal/adapters/gopdf"
+	"github.com/rmirandasv/pdfwisp/internal/adapters/pdfcpu"
+	"github.com/rmirandasv/pdfwisp/internal/adapters/pdfium"
+	"github.com/rmirandasv/pdfwisp/internal/appservice"
+	"github.com/rmirandasv/pdfwisp/internal/cleanup"
+	"github.com/rmirandasv/pdfwisp/internal/jobs"
+	"github.com/rmirandasv/pdfwisp/internal/usecase"
 )
 
 // Wails embebe el frontend compilado dentro del binario.
@@ -53,7 +53,7 @@ func main() {
 	)
 
 	app := application.New(application.Options{
-		Name:        "SpaPDF",
+		Name:        "PDF Wisp",
 		Description: "Convierte imágenes y PDF de forma local, rápida y sin nube.",
 		Services: []application.Service{
 			application.NewService(service),
@@ -71,7 +71,7 @@ func main() {
 	})
 
 	win := app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title:            "SpaPDF",
+		Title:            "PDF Wisp",
 		Width:            1200,
 		Height:           780,
 		MinWidth:         960,

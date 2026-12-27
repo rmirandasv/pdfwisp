@@ -16,7 +16,7 @@ func writeAtomic(path string, fn func(w io.Writer) error) error {
 		return err
 	}
 
-	tmp, err := os.CreateTemp(dir, ".spapdf-tmp-*")
+	tmp, err := os.CreateTemp(dir, ".pdfwisp-tmp-*")
 	if err != nil {
 		return err
 	}

@@ -7,11 +7,11 @@
 		"0409": {
 			"FileVersion": "0.1.0",
 			"ProductVersion": "0.1.0",
-			"CompanyName": "tarkontech",
+			"CompanyName": "rmirandasv",
 			"FileDescription": "Convierte imágenes y PDF de forma local, rápida y sin nube.",
-			"LegalCopyright": "(c) 2026, tarkontech",
-			"ProductName": "SpaPDF",
-			"Comments": "SpaPDF — conversor y editor de PDF de escritorio"
+			"LegalCopyright": "(c) 2026, Ronald Miranda",
+			"ProductName": "PDF Wisp",
+			"Comments": "PDF Wisp — conversor y editor de PDF de escritorio"
 		}
 	}
 }

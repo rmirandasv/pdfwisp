@@ -85,7 +85,7 @@ export function Sidebar({ compact = false }: SidebarProps) {
           <FileText className="h-5 w-5" />
         </div>
         <div className="min-w-0 leading-tight">
-          <p className="truncate text-sm font-semibold tracking-tight">SpaPDF</p>
+          <p className="truncate text-sm font-semibold tracking-tight">PDF Wisp</p>
           <p className="truncate text-[11px] text-muted-foreground">
             Conversor local de PDF
           </p>
@@ -142,7 +142,7 @@ export function Sidebar({ compact = false }: SidebarProps) {
       </nav>
 
       <p className="mt-auto px-2 text-[11px] leading-relaxed text-muted-foreground">
-        Todo el procesamiento ocurre en tu equipo. SpaPDF no envía archivos a
+        Todo el procesamiento ocurre en tu equipo. PDF Wisp no envía archivos a
         ningún servidor.
       </p>
     </aside>

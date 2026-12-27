@@ -95,7 +95,7 @@ export function TopBar({ compact = false }: TopBarProps) {
           variant="ghost"
           size="icon"
           onClick={() => setAboutOpen(true)}
-          aria-label="Acerca de SpaPDF"
+          aria-label="Acerca de PDF Wisp"
           title="Acerca de"
         >
           <Info className="h-4 w-4" />
@@ -104,7 +104,7 @@ export function TopBar({ compact = false }: TopBarProps) {
 
       <Dialog open={aboutOpen} onOpenChange={setAboutOpen}>
         <DialogContent>
-          <DialogTitle>SpaPDF</DialogTitle>
+          <DialogTitle>PDF Wisp</DialogTitle>
           <DialogDescription>
             Conversor y editor de PDF de escritorio. Versión{" "}
             {backend?.version ?? "0.1.0"}.
@@ -127,7 +127,7 @@ export function TopBar({ compact = false }: TopBarProps) {
               </dd>
             </dl>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              SpaPDF usa PDFium (BSD-3-Clause), pdfcpu (Apache-2.0) y gopdf
+              PDF Wisp usa PDFium (BSD-3-Clause), pdfcpu (Apache-2.0) y gopdf
               (MIT). Los avisos completos de licencias de terceros están
               incluidos en el instalador.
             </p>

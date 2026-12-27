@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"io"
 
-	"github.com/tarkontech/spapdf/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
 )
 
 // ImageToPDF convierte un conjunto de imágenes en un único PDF.

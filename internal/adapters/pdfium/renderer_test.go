@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/tarkontech/spapdf/internal/testsupport"
+	"github.com/rmirandasv/pdfwisp/internal/testsupport"
 )
 
 func TestRendererPageCount(t *testing.T) {

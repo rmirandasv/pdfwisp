@@ -36,14 +36,14 @@ func main() {
 		fatal(err)
 	}
 
-	if err := writeSVG("build/appicon.icon/Assets/spapdf_icon.svg"); err != nil {
+	if err := writeSVG("build/appicon.icon/Assets/pdfwisp_icon.svg"); err != nil {
 		fatal(err)
 	}
 
 	fmt.Println("iconos generados: build/appicon.png, build/windows/icon.ico, build/darwin/icons.icns")
 }
 
-// drawIcon dibuja el icono de SpaPDF en el tamaño indicado.
+// drawIcon dibuja el icono de PDF Wisp en el tamaño indicado.
 func drawIcon(size int) *image.NRGBA {
 	img := image.NewNRGBA(image.Rect(0, 0, size, size))
 	s := float64(size) / 1024.0

@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tarkontech/spapdf/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
 )
 
 // Merge combina varios PDF en uno solo.
@@ -32,7 +32,7 @@ func (u *Merge) Run(ctx context.Context, req domain.MergeRequest, report func(do
 	}
 
 	dir := filepath.Dir(req.OutputPath)
-	tmp, err := os.CreateTemp(dir, ".spapdf-tmp-*.pdf")
+	tmp, err := os.CreateTemp(dir, ".pdfwisp-tmp-*.pdf")
 	if err != nil {
 		return err
 	}

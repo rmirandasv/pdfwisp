@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/tarkontech/spapdf/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
 )
 
 // pdfMagic es la firma de un documento PDF.

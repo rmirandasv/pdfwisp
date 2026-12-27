@@ -1,13 +1,13 @@
 import { Events } from "@wailsio/runtime";
 
-import * as Service from "../../bindings/github.com/tarkontech/spapdf/internal/appservice/service.js";
+import * as Service from "../../bindings/github.com/rmirandasv/pdfwisp/internal/appservice/service.js";
 import {
   FitMode,
   ImageFormat,
   Orientation,
   PageSizeKind,
   SplitMode,
-} from "../../bindings/github.com/tarkontech/spapdf/internal/domain/models.js";
+} from "../../bindings/github.com/rmirandasv/pdfwisp/internal/domain/models.js";
 import type {
   FitMode as FitModeValue,
   ImageFormat as ImageFormatValue,

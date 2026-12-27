@@ -57,6 +57,10 @@ licenses: ## Audita las licencias y genera el aviso de terceros
 bindings: ## Regenera los bindings de Wails
 	$(WAILS3) generate bindings
 
+.PHONY: hooks
+hooks: ## Activa los hooks de git del repositorio
+	git config core.hooksPath .githooks
+
 .PHONY: clean
 clean: ## Limpia los artefactos de compilación
 	rm -rf bin frontend/dist

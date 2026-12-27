@@ -8,11 +8,11 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/tarkontech/spapdf/internal/adapters/gopdf"
-	"github.com/tarkontech/spapdf/internal/adapters/pdfcpu"
-	"github.com/tarkontech/spapdf/internal/adapters/pdfium"
-	"github.com/tarkontech/spapdf/internal/domain"
-	"github.com/tarkontech/spapdf/internal/testsupport"
+	"github.com/rmirandasv/pdfwisp/internal/adapters/gopdf"
+	"github.com/rmirandasv/pdfwisp/internal/adapters/pdfcpu"
+	"github.com/rmirandasv/pdfwisp/internal/adapters/pdfium"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/testsupport"
 )
 
 // TestImagesToPDFThenRender recorre el camino completo: imágenes → PDF →

@@ -12,7 +12,7 @@ import (
 // abandonado.
 const maxAge = 24 * time.Hour
 
-// SweepTemp borra los temporales de SpaPDF con más de 24 horas.
+// SweepTemp borra los temporales de PDF Wisp con más de 24 horas.
 func SweepTemp() error {
 	root := os.TempDir()
 
@@ -27,7 +27,7 @@ func SweepTemp() error {
 			continue
 		}
 		name := entry.Name()
-		if !hasPrefix(name, "spapdf-") {
+		if !hasPrefix(name, "pdfwisp-") {
 			continue
 		}
 		info, err := entry.Info()

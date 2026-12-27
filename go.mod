@@ -1,4 +1,4 @@
-module github.com/tarkontech/spapdf
+module github.com/rmirandasv/pdfwisp
 
 go 1.27.4
 

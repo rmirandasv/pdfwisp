@@ -20,8 +20,8 @@
               }
             }
           ],
-          "image-name" : "spapdf_icon.svg",
-          "name" : "spapdf_icon",
+          "image-name" : "pdfwisp_icon.svg",
+          "name" : "pdfwisp_icon",
           "position" : {
             "scale" : 0.85,
             "translation-in-points" : [

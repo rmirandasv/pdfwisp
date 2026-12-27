@@ -14,8 +14,8 @@ import (
 	"strings"
 
 	"github.com/signintech/gopdf"
-	"github.com/tarkontech/spapdf/internal/domain"
-	"github.com/tarkontech/spapdf/internal/imagemeta"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/imagemeta"
 	_ "golang.org/x/image/bmp"  // registra el decodificador BMP
 	_ "golang.org/x/image/tiff" // registra el decodificador TIFF
 )
@@ -54,7 +54,7 @@ func (a *Adapter) Convert(ctx context.Context, req domain.ImagesToPDFRequest, ou
 		},
 	})
 
-	tmpDir, err := os.MkdirTemp("", "spapdf-img-")
+	tmpDir, err := os.MkdirTemp("", "pdfwisp-img-")
 	if err != nil {
 		return err
 	}

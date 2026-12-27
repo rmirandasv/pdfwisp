@@ -1,13 +1,13 @@
 [Desktop Entry]
 Version=1.0
-Name=SpaPDF
+Name=PDF Wisp
 Comment=Convierte imágenes y PDF de forma local, rápida y sin nube.
 # The Exec line includes %u to pass the URL to the application
-Exec=/usr/local/bin/spapdf %u
+Exec=/usr/local/bin/pdfwisp %u
 Terminal=false
 Type=Application
-Icon=spapdf
+Icon=pdfwisp
 Categories=Utility;
-StartupWMClass=spapdf
+StartupWMClass=pdfwisp
 
  

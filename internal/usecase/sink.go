@@ -5,7 +5,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tarkontech/spapdf/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
 )
 
 // sink recibe los archivos generados por una operación.
@@ -35,7 +35,7 @@ func (s *dirSink) Write(name string, data []byte) error {
 		return err
 	}
 	target := filepath.Join(s.dir, name)
-	tmp, err := os.CreateTemp(s.dir, ".spapdf-tmp-*")
+	tmp, err := os.CreateTemp(s.dir, ".pdfwisp-tmp-*")
 	if err != nil {
 		return err
 	}
@@ -70,7 +70,7 @@ func newZipSink(path string) (*zipSink, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return nil, err
 	}
-	tmp, err := os.CreateTemp(dir, ".spapdf-tmp-*")
+	tmp, err := os.CreateTemp(dir, ".pdfwisp-tmp-*")
 	if err != nil {
 		return nil, err
 	}

@@ -9,7 +9,7 @@ import (
 	"image/png"
 	"path/filepath"
 
-	"github.com/tarkontech/spapdf/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
 )
 
 // PDFToImages renderiza las páginas de un PDF a imágenes.

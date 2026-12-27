@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tarkontech/spapdf/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
 )
 
 // Split parte un PDF en varios archivos.
@@ -31,7 +31,7 @@ func (u *Split) Run(ctx context.Context, req domain.SplitRequest, report func(do
 	base := baseName(req.InputPath)
 
 	if req.OutputZip != "" {
-		tmpDir, err := os.MkdirTemp("", "spapdf-split-")
+		tmpDir, err := os.MkdirTemp("", "pdfwisp-split-")
 		if err != nil {
 			return err
 		}

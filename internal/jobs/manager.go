@@ -8,7 +8,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/tarkontech/spapdf/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
 )
 
 // State es el estado de un trabajo.

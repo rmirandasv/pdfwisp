@@ -45,7 +45,7 @@ interface AppState {
   clearMergeFiles: () => void;
 }
 
-const THEME_KEY = "spapdf.theme";
+const THEME_KEY = "pdfwisp.theme";
 
 function initialTheme(): Theme {
   const stored = localStorage.getItem(THEME_KEY);

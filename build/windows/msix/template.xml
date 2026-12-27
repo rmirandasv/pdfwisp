@@ -8,7 +8,7 @@
         AllowPromptForPassword="false">
     </Settings>
     <Installer
-        Path="spapdf"
+        Path="pdfwisp"
         Arguments=""
         InstallLocation="C:\Program Files\My Company\My Product">
     </Installer>
@@ -18,17 +18,17 @@
         PublisherName="CN=My Company"
         PublisherDisplayName="My Company"
         Version="0.1.0.0"
-        PackageDescription="A spapdf application">
+        PackageDescription="A pdfwisp application">
         <Capabilities>
             <Capability Name="runFullTrust" />
             
         </Capabilities>
         <Applications>
             <Application
-                Id="com.example.spapdf"
-                Description="A spapdf application"
+                Id="com.rmirandasv.pdfwisp"
+                Description="A pdfwisp application"
                 DisplayName="My Product"
-                ExecutableName="spapdf"
+                ExecutableName="pdfwisp"
                 EntryPoint="Windows.FullTrustApplication">
                 
             </Application>
@@ -43,11 +43,11 @@
             <Framework>false</Framework>
             <DisplayName>My Product</DisplayName>
             <PublisherDisplayName>My Company</PublisherDisplayName>
-            <Description>A spapdf application</Description>
+            <Description>A pdfwisp application</Description>
             <Logo>Assets\AppIcon.png</Logo>
         </Properties>
     </PackageInformation>
-    <SaveLocation PackagePath="spapdf.msix" />
+    <SaveLocation PackagePath="pdfwisp.msix" />
     <PackageIntegrity>
         <CertificatePath></CertificatePath>
     </PackageIntegrity>

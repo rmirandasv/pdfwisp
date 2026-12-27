@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/tarkontech/spapdf/internal/domain"
-	"github.com/tarkontech/spapdf/internal/testsupport"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/testsupport"
 )
 
 // TestEncryptedPDFReportsClearError comprueba que un PDF protegido con

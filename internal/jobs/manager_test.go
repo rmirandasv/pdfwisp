@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/tarkontech/spapdf/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
 )
 
 func waitFor(t *testing.T, m *Manager, id string, state State) Job {

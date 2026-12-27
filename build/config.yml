@@ -5,12 +5,12 @@ version: '3'
 
 # This information is used to generate the build assets.
 info:
-  companyName: "tarkontech" # The name of the company
-  productName: "SpaPDF" # The name of the application
-  productIdentifier: "com.tarkontech.spapdf" # The unique product identifier
+  companyName: "rmirandasv" # The name of the company
+  productName: "PDF Wisp" # The name of the application
+  productIdentifier: "com.rmirandasv.pdfwisp" # The unique product identifier
   description: "Convierte imágenes y PDF de forma local, rápida y sin nube." # The application description
-  copyright: "(c) 2026, tarkontech" # Copyright text
-  comments: "SpaPDF — conversor y editor de PDF de escritorio" # Comments
+  copyright: "(c) 2026, rmirandasv" # Copyright text
+  comments: "PDF Wisp — conversor y editor de PDF de escritorio" # Comments
   version: "0.1.0" # The application version
   # cfBundleIconName: "appicon" # The macOS icon name in Assets.car icon bundles (optional)
   #                               # Should match the name of your .icon file without the extension

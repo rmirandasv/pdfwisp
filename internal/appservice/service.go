@@ -1,4 +1,4 @@
-// Package appservice expone al frontend las operaciones de SpaPDF.
+// Package appservice expone al frontend las operaciones de PDF Wisp.
 package appservice
 
 import (
@@ -7,10 +7,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tarkontech/spapdf/internal/domain"
-	"github.com/tarkontech/spapdf/internal/jobs"
-	"github.com/tarkontech/spapdf/internal/platform"
-	"github.com/tarkontech/spapdf/internal/usecase"
+	"github.com/rmirandasv/pdfwisp/internal/domain"
+	"github.com/rmirandasv/pdfwisp/internal/jobs"
+	"github.com/rmirandasv/pdfwisp/internal/platform"
+	"github.com/rmirandasv/pdfwisp/internal/usecase"
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
 
