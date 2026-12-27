@@ -2,6 +2,19 @@
 
 Aplicación de escritorio para convertir y manipular PDF e imágenes **sin salir de tu equipo**: no sube archivos a ningún servidor, no incluye telemetría y no requiere cuenta.
 
+## Capturas
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/imagenes-a-pdf.png" alt="Conversión de imágenes a PDF" /></td>
+    <td width="50%"><img src="docs/screenshots/combinar-pdf.png" alt="Combinación de varios PDF" /></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/pdf-a-imagenes.png" alt="Conversión de un PDF a imágenes" /></td>
+    <td width="50%"><img src="docs/screenshots/partir-pdf.png" alt="División de un PDF" /></td>
+  </tr>
+</table>
+
 PDF Wisp resuelve cuatro operaciones:
 
 | Herramienta | Qué hace |
