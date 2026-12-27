@@ -117,9 +117,7 @@ export function TopBar({ compact = false }: TopBarProps) {
               </dd>
 
               <div className="col-span-1 text-muted-foreground">Licencia</div>
-              <dd className="col-span-2 font-medium">
-                Compra única, uso perpetuo
-              </dd>
+              <dd className="col-span-2 font-medium">MIT (código abierto)</dd>
 
               <div className="col-span-1 text-muted-foreground">Privacidad</div>
               <dd className="col-span-2 font-medium">

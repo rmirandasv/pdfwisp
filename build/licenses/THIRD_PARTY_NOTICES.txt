@@ -1,9 +1,9 @@
-SpaPDF — Aviso de licencias de terceros
+PDF Wisp — Aviso de licencias de terceros
 ==========================================
 
-Este archivo enumera las dependencias que se enlazan en SpaPDF y su licencia.
-Las licencias permisivas no obligan a publicar el código fuente de SpaPDF,
-pero sí exigen conservar los avisos que se incluyen a continuación.
+Este archivo enumera las dependencias que se enlazan en PDF Wisp y su licencia.
+Todas son permisivas y compatibles con la licencia MIT de PDF Wisp;
+exigen conservar los avisos que se incluyen a continuación.
 
 github.com/clipperhouse/uax29/v2 v2.7.0 (MIT, dependencia indirecta)
 github.com/godbus/dbus/v5 v5.2.2 (BSD-2-Clause, dependencia indirecta)

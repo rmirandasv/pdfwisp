@@ -21,8 +21,8 @@ type module struct {
 	Indirect bool
 }
 
-// allowed contiene las licencias compatibles con la distribución comercial
-// de SpaPDF: son permisivas y no obligan a publicar el código fuente.
+// allowed contiene las licencias compatibles con la licencia MIT de
+// PDF Wisp: son permisivas y no imponen copyleft.
 var allowed = map[string]bool{
 	"MIT":          true,
 	"BSD-2-Clause": true,
@@ -43,12 +43,12 @@ func main() {
 	}
 
 	report := &bytes.Buffer{}
-	fmt.Fprintln(report, "SpaPDF — Aviso de licencias de terceros")
+	fmt.Fprintln(report, "PDF Wisp — Aviso de licencias de terceros")
 	fmt.Fprintln(report, "==========================================")
 	fmt.Fprintln(report)
-	fmt.Fprintln(report, "Este archivo enumera las dependencias que se enlazan en SpaPDF y su licencia.")
-	fmt.Fprintln(report, "Las licencias permisivas no obligan a publicar el código fuente de SpaPDF,")
-	fmt.Fprintln(report, "pero sí exigen conservar los avisos que se incluyen a continuación.")
+	fmt.Fprintln(report, "Este archivo enumera las dependencias que se enlazan en PDF Wisp y su licencia.")
+	fmt.Fprintln(report, "Todas son permisivas y compatibles con la licencia MIT de PDF Wisp;")
+	fmt.Fprintln(report, "exigen conservar los avisos que se incluyen a continuación.")
 	fmt.Fprintln(report)
 
 	type entry struct {
@@ -62,7 +62,6 @@ func main() {
 
 	for _, mod := range mods {
 		if mod.Main {
-			// El propio proyecto se audita aparte.
 			continue
 		}
 		license, text := detectLicense(mod)
@@ -113,7 +112,7 @@ func main() {
 }
 
 // listModules devuelve los módulos que realmente se enlazan en los binarios
-// de SpaPDF (dependencias de compilación, no solo de pruebas).
+// de PDF Wisp (dependencias de compilación, no solo de pruebas).
 func listModules() ([]module, error) {
 	template := "{{if .Module}}{{.Module.Path}}\t{{.Module.Version}}\t{{.Module.Dir}}\t{{if .Module.Main}}main{{else}}dep{{end}}{{end}}"
 	cmd := exec.Command("go", "list", "-deps", "-f", template, "./...")
@@ -126,8 +125,6 @@ func listModules() ([]module, error) {
 		return nil, err
 	}
 
-	// go list -m -json aporta la información de si cada módulo es una
-	// dependencia directa del go.mod.
 	direct := map[string]bool{}
 	metaCmd := exec.Command("go", "list", "-m", "-json", "all")
 	var metaOut bytes.Buffer
