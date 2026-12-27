@@ -102,7 +102,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev build-essential
-          sudo apt-get install -y fuse-utils
+          sudo apt-get install -y fuse3
 
       - name: Install Wails CLI
         # La versión debe coincidir con la de go.mod para que los bindings
@@ -112,6 +112,14 @@ jobs:
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm install
+
+      - name: Install NSIS
+        if: runner.os == 'Windows'
+        run: choco install nsis -y --no-progress
+
+      - name: Add NSIS to PATH
+        if: runner.os == 'Windows'
+        run: echo "C:\Program Files (x86)\NSIS" >> $env:GITHUB_PATH
 
       - name: Package
         run: wails3 package
@@ -157,8 +165,8 @@ jobs:
           # El tarball no tiene directorio raíz, así que se extrae tal cual para
           # conservar los directorios lib/ e include/ que espera pdfium.pc.
           tar -xzf /tmp/pdfium.tgz -C /opt/pdfium
-          mkdir -p /usr/lib/pkgconfig
-          cat > /usr/lib/pkgconfig/pdfium.pc <<'EOF'
+          mkdir -p "$HOME/.local/lib/pkgconfig"
+          cat > "$HOME/.local/lib/pkgconfig/pdfium.pc" <<'EOF'
           prefix=/opt/pdfium
           libdir=${prefix}/lib
           includedir=${prefix}/include
@@ -168,6 +176,7 @@ jobs:
           Libs: -L${libdir} -lpdfium -Wl,-rpath,${libdir}
           Cflags: -I${includedir}
           EOF
+          echo "PKG_CONFIG_PATH=$HOME/.local/lib/pkgconfig" >> "$GITHUB_ENV"
 
       - name: Install Wails CLI
         # La versión debe coincidir con la de go.mod para que los bindings
