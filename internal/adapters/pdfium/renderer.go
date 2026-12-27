@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"image"
+	"os"
 	"strings"
 
 	"github.com/klippa-app/go-pdfium"
@@ -43,11 +44,11 @@ func (r *Renderer) Close() error {
 
 // PageCount devuelve el número de páginas del documento.
 func (r *Renderer) PageCount(ctx context.Context, path string) (int, error) {
-	doc, err := r.open(path)
+	doc, file, err := r.open(path)
 	if err != nil {
 		return 0, err
 	}
-	defer r.closeDoc(doc)
+	defer r.closeDoc(doc, file)
 
 	resp, err := r.instance.FPDF_GetPageCount(&requests.FPDF_GetPageCount{Document: doc.Document})
 	if err != nil {
@@ -60,11 +61,11 @@ func (r *Renderer) PageCount(ctx context.Context, path string) (int, error) {
 // mediante emit. El documento se abre una sola vez y la imagen se libera
 // antes de continuar con la siguiente página.
 func (r *Renderer) RenderPages(ctx context.Context, path string, pages []int, dpi int, emit func(page int, img image.Image) error) error {
-	doc, err := r.open(path)
+	doc, file, err := r.open(path)
 	if err != nil {
 		return err
 	}
-	defer r.closeDoc(doc)
+	defer r.closeDoc(doc, file)
 
 	for _, page := range pages {
 		if err := ctx.Err(); err != nil {
@@ -96,19 +97,41 @@ func (r *Renderer) RenderPages(ctx context.Context, path string, pages []int, dp
 	return nil
 }
 
-func (r *Renderer) open(path string) (*responses.OpenDocument, error) {
-	doc, err := r.instance.OpenDocument(&requests.OpenDocument{FilePath: &path})
+// open carga el documento desde disco.
+//
+// El contenido se pasa como io.ReadSeeker en lugar de por ruta: el backend
+// WebAssembly no admite rutas de Windows con letra de volumen, asi que
+// abrir por ruta solo funcionaria en Unix.
+func (r *Renderer) open(path string) (*responses.OpenDocument, *os.File, error) {
+	file, err := os.Open(path)
 	if err != nil {
-		return nil, translate(err)
+		return nil, nil, fmt.Errorf("%w: no se pudo abrir el PDF", domain.ErrInvalidPDF)
 	}
-	return doc, nil
+
+	info, err := file.Stat()
+	if err != nil {
+		file.Close()
+		return nil, nil, fmt.Errorf("%w: no se pudo leer el PDF", domain.ErrInvalidPDF)
+	}
+
+	doc, err := r.instance.OpenDocument(&requests.OpenDocument{
+		FileReader:     file,
+		FileReaderSize: info.Size(),
+	})
+	if err != nil {
+		file.Close()
+		return nil, nil, translate(err)
+	}
+	return doc, file, nil
 }
 
-func (r *Renderer) closeDoc(doc *responses.OpenDocument) {
-	if doc == nil {
-		return
+func (r *Renderer) closeDoc(doc *responses.OpenDocument, file *os.File) {
+	if doc != nil {
+		_, _ = r.instance.FPDF_CloseDocument(&requests.FPDF_CloseDocument{Document: doc.Document})
 	}
-	_, _ = r.instance.FPDF_CloseDocument(&requests.FPDF_CloseDocument{Document: doc.Document})
+	if file != nil {
+		file.Close()
+	}
 }
 
 // translate convierte los errores de PDFium en errores de dominio.
