@@ -10,7 +10,6 @@ interface AppState {
   jobs: Job[];
   backend: BackendInfo | null;
 
-  // Archivos seleccionados por herramienta.
   imageFiles: string[];
   pdfFiles: string[];
   mergeFiles: string[];

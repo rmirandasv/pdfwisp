@@ -8,8 +8,7 @@ import (
 	"time"
 )
 
-// maxAge es la antigüedad a partir de la cual un temporal se considera
-// abandonado.
+// maxAge es la antigüedad a partir de la cual un temporal se considera abandonado.
 const maxAge = 24 * time.Hour
 
 // SweepTemp borra los temporales de PDF Wisp con más de 24 horas.

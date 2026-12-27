@@ -73,7 +73,6 @@ export function App() {
   const sidebarOpen = useAppStore((state) => state.sidebarOpen);
   const setSidebarOpen = useAppStore((state) => state.setSidebarOpen);
 
-  // Por debajo de 1024px el sidebar se dibuja como cajón superpuesto.
   const compact = useMediaQuery("(max-width: 1023px)");
 
   useEffect(() => {

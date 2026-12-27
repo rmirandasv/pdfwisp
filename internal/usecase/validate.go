@@ -12,7 +12,7 @@ import (
 // pdfMagic es la firma de un documento PDF.
 var pdfMagic = []byte("%PDF-")
 
-// supportedImageExt son las extensiones de imagen aceptadas en el MVP.
+// supportedImageExt son las extensiones de imagen admitidas.
 var supportedImageExt = map[string]bool{
 	".jpg": true, ".jpeg": true, ".png": true, ".gif": true, ".bmp": true, ".tif": true, ".tiff": true,
 }

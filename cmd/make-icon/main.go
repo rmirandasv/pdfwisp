@@ -19,18 +19,15 @@ func main() {
 		fatal(err)
 	}
 
-	// PNG de referencia (1024x1024).
 	if err := writePNG("build/appicon.png", drawIcon(1024)); err != nil {
 		fatal(err)
 	}
 
-	// ICO de Windows: PNG embebido en cada entrada.
 	icoSizes := []int{16, 32, 48, 64, 128, 256}
 	if err := writeICO("build/windows/icon.ico", icoSizes); err != nil {
 		fatal(err)
 	}
 
-	// ICNS de macOS.
 	icnsSizes := []int{32, 64, 128, 256, 512, 1024}
 	if err := writeICNS("build/darwin/icons.icns", icnsSizes); err != nil {
 		fatal(err)
@@ -48,7 +45,6 @@ func drawIcon(size int) *image.NRGBA {
 	img := image.NewNRGBA(image.Rect(0, 0, size, size))
 	s := float64(size) / 1024.0
 
-	// Fondo redondeado con degradado diagonal.
 	for y := 0; y < size; y++ {
 		for x := 0; x < size; x++ {
 			if !insideRoundedRect(float64(x), float64(y), 0, 0, float64(size), float64(size), 220*s) {
@@ -64,7 +60,6 @@ func drawIcon(size int) *image.NRGBA {
 		}
 	}
 
-	// Hoja de papel con la esquina superior derecha recortada.
 	docLeft, docTop, docRight, docBottom := 318*s, 236*s, 706*s, 788*s
 	fold := 132 * s
 
@@ -81,7 +76,6 @@ func drawIcon(size int) *image.NRGBA {
 		}
 	}
 
-	// Pliegue de la esquina.
 	for y := 0; y < size; y++ {
 		for x := 0; x < size; x++ {
 			fx, fy := float64(x), float64(y)
@@ -95,7 +89,6 @@ func drawIcon(size int) *image.NRGBA {
 		}
 	}
 
-	// Líneas de texto.
 	line := color.NRGBA{R: 99, G: 102, B: 241, A: 105}
 	for i, y := range []float64{470, 556, 642} {
 		width := 250.0
@@ -168,7 +161,6 @@ func writeICO(path string, sizes []int) error {
 	}
 
 	var buf bytes.Buffer
-	// ICONDIR
 	_ = binary.Write(&buf, binary.LittleEndian, uint16(0))
 	_ = binary.Write(&buf, binary.LittleEndian, uint16(1))
 	_ = binary.Write(&buf, binary.LittleEndian, uint16(len(entries)))
