@@ -1,0 +1,61 @@
+#!/bin/sh
+#
+# Valida el formato del mensaje de commit.
+#
+# Reglas:
+#   - Una sola linea (sin cuerpo ni pie).
+#   - Formato: tipo(scope): descripcion
+#   - Tipo valido: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert
+#   - Maximo 100 caracteres en total.
+#
+# Se instala con: make hooks
+
+set -eu
+
+message_file="$1"
+
+# Lee el mensaje completo y normaliza los saltos de linea.
+message=$(cat "$message_file")
+
+# Localiza la primera linea vacia: a partir de ahi empieza el cuerpo.
+body_start=$(printf '%s
+' "$message" | awk 'NF == 0 { print NR; exit }')
+
+if [ -n "$body_start" ]; then
+	subject=$(printf '%s
+' "$message" | head -n "$((body_start - 1))")
+else
+	subject="$message"
+fi
+
+fail() {
+	echo "commit-msg: $1" >&2
+	echo "" >&2
+	echo "Formato esperado:" >&2
+	echo "  tipo(scope): descripcion en una sola linea, maximo 100 caracteres" >&2
+	echo "" >&2
+	echo "Ejemplos validos:" >&2
+	echo "  feat: anade soporte para firmar PDFs" >&2
+	echo "  fix(ui): corrige el alto de la barra lateral" >&2
+	echo "  chore: actualiza las dependencias de Go" >&2
+	exit 1
+}
+
+# Regla 1: el mensaje debe ser una sola linea.
+if [ -n "$body_start" ]; then
+	fail "el mensaje tiene cuerpo o pie; solo se permite la linea de resumen"
+fi
+
+# Regla 2: longitud maxima.
+length=$(printf '%s' "$subject" | wc -m | tr -d ' ')
+if [ "$length" -gt 100 ]; then
+	fail "la linea de resumen tiene $length caracteres; el maximo es 100"
+fi
+
+# Regla 3: formato conventional commits.
+if ! printf '%s' "$subject" | grep -Eq '^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: .+'; then
+	fail "la linea de resumen no sigue el formato conventional commits"
+fi
+
+
+exit 0

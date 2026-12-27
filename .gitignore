@@ -1,4 +1,4 @@
-# Binarios y artefactos
+# Binarios y artefactos de compilacion
 /bin/
 /frontend/dist/
 /frontend/node_modules/
@@ -6,7 +6,11 @@
 
 # Artefactos generados por el build (wails3 / go-task)
 /.task/
-/build/linux/spapdf.desktop
+/build/linux/pdfwisp.desktop
+/build/ios/Assets.xcassets
+/build/ios/xcode/
+/build/ios/DerivedData/
+/build/windows/msix/*.msix
 
 # Sistema operativo y editores
 .DS_Store
@@ -18,3 +22,9 @@ Thumbs.db
 # Entorno
 .env
 .env.local
+.env.*.local
+
+# Logs y cobertura
+*.log
+npm-debug.log*
+coverage.out
