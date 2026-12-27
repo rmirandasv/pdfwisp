@@ -1,8 +1,8 @@
-# SpaPDF
+# PDF Wisp
 
 Aplicación de escritorio para convertir y manipular PDF e imágenes **sin salir de tu equipo**: no sube archivos a ningún servidor, no incluye telemetría y no requiere cuenta.
 
-SpaPDF resuelve cuatro operaciones:
+PDF Wisp resuelve cuatro operaciones:
 
 | Herramienta | Qué hace |
 |---|---|
@@ -13,7 +13,7 @@ SpaPDF resuelve cuatro operaciones:
 
 ## Stack y licencias
 
-Todo el stack es **permissivo**: ninguna dependencia impone copyleft, así que el binario se puede vender como producto propietario.
+Todo el stack es **permissivo**: ninguna dependencia impone copyleft, así que el binario se puede distribuir bajo cualquier licencia, incluidos proyectos cerrados.
 
 | Componente | Módulo | Versión | Licencia | Uso |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ Todo el stack es **permissivo**: ninguna dependencia impone copyleft, así que e
 
 `make licenses` audita el árbol de dependencias completo y regenera `build/licenses/THIRD_PARTY_NOTICES.txt`. El comando **falla** si aparece una licencia copyleft o desconocida.
 
-> **Por qué PDFium:** las alternativas libres para rasterizar PDF son MuPDF, Ghostscript y Poppler, todas con licencias AGPL o GPL incompatibles con un producto comercial de código cerrado. PDFium es BSD-3-Clause.
+> **Por qué PDFium:** las alternativas libres para rasterizar PDF son MuPDF, Ghostscript y Poppler, todas con licencias AGPL o GPL incompatibles con una licencia permissive. PDFium es BSD-3-Clause.
 
 ## Arquitectura
 
@@ -112,5 +112,6 @@ El workflow `.github/workflows/build.yml` compila, prueba y empaqueta en los tre
 
 ## Licencia
 
-SpaPDF es software propietario con licencia de compra única (uso perpetuo). Consulta `LICENSE`.
+PDF Wisp se distribuye bajo la licencia **MIT**. Consulta [LICENSE](LICENSE) para el texto completo.
+
 Los avisos de las dependencias permisivas están en `build/licenses/THIRD_PARTY_NOTICES.txt` y en la pantalla "Acerca de" de la aplicación.
