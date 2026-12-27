@@ -39,12 +39,17 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev build-essential
 
+      - name: Install Wails CLI
+        # La versión debe coincidir con la de go.mod para que los bindings
+        # generados en CI sean los mismos que usa el build.
+        run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm install
 
       - name: Generate bindings
-        run: wails3 generate bindings
+        run: wails3 generate bindings -f '' -clean=true -ts -i
 
       - name: Build frontend
         working-directory: frontend
@@ -99,6 +104,11 @@ jobs:
           sudo apt-get install -y libgtk-4-dev libwebkitgtk-6.0-dev build-essential
           sudo apt-get install -y fuse-utils
 
+      - name: Install Wails CLI
+        # La versión debe coincidir con la de go.mod para que los bindings
+        # generados en CI sean los mismos que usa el build.
+        run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
+
       - name: Install frontend dependencies
         working-directory: frontend
         run: npm install
@@ -143,8 +153,10 @@ jobs:
           version="chromium/8111"
           base="https://github.com/bblanchon/pdfium-binaries/releases/download"
           mkdir -p /opt/pdfium
-          curl -sSL "$base/$version/pdfium-linux-x64.tar.gz" -o /tmp/pdfium.tar.gz
-          tar -xzf /tmp/pdfium.tar.gz -C /opt/pdfium --strip-components=1
+          curl -fsSL "$base/$version/pdfium-linux-x64.tgz" -o /tmp/pdfium.tgz
+          # El tarball no tiene directorio raíz, así que se extrae tal cual para
+          # conservar los directorios lib/ e include/ que espera pdfium.pc.
+          tar -xzf /tmp/pdfium.tgz -C /opt/pdfium
           mkdir -p /usr/lib/pkgconfig
           cat > /usr/lib/pkgconfig/pdfium.pc <<'EOF'
           prefix=/opt/pdfium
@@ -153,9 +165,14 @@ jobs:
           Name: PDFium
           Description: PDFium
           Version: 8111
-          Libs: -L${libdir} -lpdfium
+          Libs: -L${libdir} -lpdfium -Wl,-rpath,${libdir}
           Cflags: -I${includedir}
           EOF
+
+      - name: Install Wails CLI
+        # La versión debe coincidir con la de go.mod para que los bindings
+        # generados en CI sean los mismos que usa el build.
+        run: go install github.com/wailsapp/wails/v3/cmd/wails3@v3.1.0
 
       - name: Install frontend dependencies
         working-directory: frontend
